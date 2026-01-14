@@ -75,7 +75,7 @@ begin
   RRot32:= (X shr c) or (X shl (32 - c));
 end;
 
-class function TDCP_rc6.GetID: integer;
+class function TDCP_rc6.GetId: integer;
 begin
   Result:= DCP_rc6;
 end;

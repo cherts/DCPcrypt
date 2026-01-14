@@ -331,7 +331,7 @@ begin
   Result:= 64;
 end;
 
-class function TDCP_des.GetID: integer;
+class function TDCP_des.GetId: integer;
 begin
   Result:= DCP_des;
 end;
@@ -410,7 +410,7 @@ begin
   Result:= 192;
 end;
 
-class function TDCP_3des.GetID: integer;
+class function TDCP_3des.GetId: integer;
 begin
   Result:= DCP_3des;
 end;

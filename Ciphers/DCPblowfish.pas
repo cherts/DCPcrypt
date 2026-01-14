@@ -51,7 +51,7 @@ implementation
 {$R-}{$Q-}
 {$I DCPblowfish.inc}
 
-class function TDCP_blowfish.GetID: integer;
+class function TDCP_blowfish.GetId: integer;
 begin
   Result:= DCP_blowfish;
 end;

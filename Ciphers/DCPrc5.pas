@@ -71,7 +71,7 @@ begin
   Result:= (a shr b) or (a shl (32-b));
 end;
 
-class function TDCP_rc5.GetID: integer;
+class function TDCP_rc5.GetId: integer;
 begin
   Result:= DCP_rc5;
 end;

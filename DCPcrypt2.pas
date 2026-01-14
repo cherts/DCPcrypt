@@ -30,6 +30,8 @@ uses
 
 //{$DEFINE DCP1COMPAT}  { DCPcrypt v1.31 compatiblity mode - see documentation }
 
+{$I DCP.inc}
+
 {******************************************************************************}
     { A few predefined types to help out }
 
@@ -37,7 +39,12 @@ type
   Pbyte= ^byte;
   Pword= ^word;
   Pdword= ^dword;
-  Pint64= ^int64;
+  {$IFDEF SUPPORTS_UINT64}
+    TDCPUInt64 = UInt64;
+  {$ELSE}
+    TDCPUInt64 = Int64;
+  {$ENDIF}
+  PDCPUInt64= ^TDCPUInt64;
   dword= longword;
   Pwordarray= ^Twordarray;
   Twordarray= array[0..19383] of word;

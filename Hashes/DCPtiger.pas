@@ -31,9 +31,9 @@ uses
 type
   TDCP_tiger= class(TDCP_hash)
   protected
-    Len: int64;
+    Len: TDCPUInt64;
     Index: DWord;
-    CurrentHash: array[0..2] of int64;
+    CurrentHash: array[0..2] of TDCPUInt64;
     HashBuffer: array[0..63] of byte;
     procedure Compress;
   public
@@ -56,8 +56,8 @@ implementation
 
 procedure TDCP_tiger.Compress;
 var
-  a, b, c, aa, bb, cc: int64;
-  x: array[0..7] of int64;
+  a, b, c, aa, bb, cc: TDCPUInt64;
+  x: array[0..7] of TDCPUInt64;
 begin
   a:= CurrentHash[0]; aa:= a;
   b:= CurrentHash[1]; bb:= b;
@@ -218,13 +218,13 @@ end;
 
 class function TDCP_tiger.SelfTest: boolean;
 const
-  Test1Out: array[0..2] of int64=
-    ($87FB2A9083851CF7,$470D2CF810E6DF9E,$B586445034A5A386);
-  Test2Out: array[0..2] of int64=
-    ($0C410A042968868A,$1671DA5A3FD29A72,$5EC1E457D3CDB303);
+  Test1Out: array[0..2] of TDCPUInt64 =
+    (TDCPUInt64($87FB2A9083851CF7), TDCPUInt64($470D2CF810E6DF9E), TDCPUInt64($B586445034A5A386));
+  Test2Out: array[0..2] of TDCPUInt64=
+    (TDCPUInt64($0C410A042968868A), TDCPUInt64($1671DA5A3FD29A72), TDCPUInt64($5EC1E457D3CDB303));
 var
   TestHash: TDCP_tiger;
-  TestOut: array[0..2] of int64;
+  TestOut: array[0..2] of TDCPUInt64;
 begin
   TestHash:= TDCP_tiger.Create(nil);
   TestHash.Init;
@@ -242,9 +242,9 @@ procedure TDCP_tiger.Init;
 begin
   Burn;
   fInitialized:= true;
-  CurrentHash[0]:= $0123456789ABCDEF;
-  CurrentHash[1]:= $FEDCBA9876543210;
-  CurrentHash[2]:= $F096A5B4C3B2E187;
+  CurrentHash[0]:= TDCPUInt64($0123456789ABCDEF);
+  CurrentHash[1]:= TDCPUInt64($FEDCBA9876543210);
+  CurrentHash[2]:= TDCPUInt64($F096A5B4C3B2E187);
 end;
 
 procedure TDCP_tiger.Burn;
@@ -291,7 +291,7 @@ begin
   HashBuffer[Index]:= $01;
   if Index>= 56 then
     Compress;
-  Pint64(@HashBuffer[56])^:= Len;
+  PDCPUInt64(@HashBuffer[56])^:= Len;
   Compress;
   Move(CurrentHash,Digest,Sizeof(CurrentHash));
   Burn;
