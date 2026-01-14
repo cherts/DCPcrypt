@@ -64,6 +64,7 @@
   DELPHILANGUAGE      Defined if compiled with Delphi, Kylix or C++Builder
   BORLAND             Defined if compiled with Delphi, Kylix or C++Builder
   FPC                 Defined if compiled with FPC
+  OXYGENE             Defined if compiled with Oxygene
 
 - Platform Directives
 
@@ -86,7 +87,7 @@
   CPU386              Defined when target platform is native x86 (win32)
   CPUx86_64           Defined when target platform is native x86_64 (win64)
   CPU32               Defined when target is 32-bit
-  CPU64	              Defined when target is 64-bit
+  CPU64               Defined when target is 64-bit
   CPUASM              Defined when target assembler is available
 
 - Visual library Directives
@@ -120,92 +121,108 @@
   friendly name of the associated compiler. These directives are only defined if
   the compiler is Delphi (ie DELPHI is defined).
 
-  Directive           Description
+  Directive              Description
   ------------------------------------------------------------------------------
-  DELPHI1             Defined when compiling with Delphi 1 (Codename WASABI/MANGO)
-  DELPHI2             Defined when compiling with Delphi 2 (Codename POLARIS)
-  DELPHI3             Defined when compiling with Delphi 3 (Codename IVORY)
-  DELPHI4             Defined when compiling with Delphi 4 (Codename ALLEGRO)
-  DELPHI5             Defined when compiling with Delphi 5 (Codename ARGUS)
-  DELPHI6             Defined when compiling with Delphi 6 (Codename ILLIAD)
-  DELPHI7             Defined when compiling with Delphi 7 (Codename AURORA)
-  DELPHI8             Defined when compiling with Delphi 8 (Codename OCTANE)
-  DELPHI2005          Defined when compiling with Delphi 2005 (Codename DIAMONDBACK)
-  DELPHI9             Alias for DELPHI2005
-  DELPHI10            Defined when compiling with Delphi 2006 (Codename DEXTER)
-  DELPHI2006          Alias for DELPHI10
-  DELPHI11            Defined when compiling with Delphi 2007 for Win32 (Codename SPACELY)
-  DELPHI2007          Alias for DELPHI11
-  DELPHI12            Defined when compiling with Delphi 2009 for Win32 (Codename TIBURON)
-  DELPHI2009          Alias for DELPHI12
-  DELPHI14            Defined when compiling with Delphi 2010 for Win32 (Codename WEAVER)
-  DELPHI2010          Alias for DELPHI14
-  DELPHI15            Defined when compiling with Delphi XE for Win32 (Codename FULCRUM)
-  DELPHIXE            Alias for DELPHI15
-  DELPHI16            Defined when compiling with Delphi XE2 for Win32 (Codename PULSAR)
-  DELPHIXE2           Alias for DELPHI16
-  DELPHI17            Defined when compiling with Delphi XE3 for Win32 (Codename WATERDRAGON)
-  DELPHIXE3           Alias for DELPHI17
-  DELPHI18            Defined when compiling with Delphi XE4 for Win32 (Codename QUINTESSENCE)
-  DELPHIXE4           Alias for DELPHI18
-  DELPHI19            Defined when compiling with Delphi XE5 for Win32 (Codename ZEPHYR)
-  DELPHIXE5           Alias for DELPHI19
-  DELPHI20            Defined when compiling with Delphi XE6 for Win32 (Codename PROTEUS)
-  DELPHIXE6           Alias for DELPHI20
-  DELPHI21            Defined when compiling with Delphi XE7 for Win32 (Codename CARPATHIA)
-  DELPHIXE7           Alias for DELPHI21
-  DELPHI22            Defined when compiling with Delphi XE8 for Win32 (Codename ELBRUS)
-  DELPHIXE8           Alias for DELPHI22
-  DELPHI23            Defined when compiling with Delphi 10 for Win32 (Codename AITANA)
-  DELPHIX_SEATTLE     Alias for DELPHI23
-  DELPHI24            Defined when compiling with Delphi 10.1 for Win32 (Codename BIGBEN)
-  DELPHIX_BERLIN      Alias for DELPHI24
-  DELPHI25            Defined when compiling with Delphi 10.2 for Win32 (Codename GODZILLA)
-  DELPHIX_TOKYO       Alias for DELPHI25
-  DELPHI26            Defined when compiling with Delphi 10.3 for Win32 (Codename CARNIVAL)
-  DELPHIX_RIO         Alias for DELPHI26
-  DELPHI1_UP          Defined when compiling with Delphi 1 or higher
-  DELPHI2_UP          Defined when compiling with Delphi 2 or higher
-  DELPHI3_UP          Defined when compiling with Delphi 3 or higher
-  DELPHI4_UP          Defined when compiling with Delphi 4 or higher
-  DELPHI5_UP          Defined when compiling with Delphi 5 or higher
-  DELPHI6_UP          Defined when compiling with Delphi 6 or higher
-  DELPHI7_UP          Defined when compiling with Delphi 7 or higher
-  DELPHI8_UP          Defined when compiling with Delphi 8 or higher
-  DELPHI2005_UP       Defined when compiling with Delphi 2005 or higher
-  DELPHI9_UP          Alias for DELPHI2005_UP
-  DELPHI10_UP         Defined when compiling with Delphi 2006 or higher
-  DELPHI2006_UP       Alias for DELPHI10_UP
-  DELPHI11_UP         Defined when compiling with Delphi 2007 for Win32 or higher
-  DELPHI2007_UP       Alias for DELPHI11_UP
-  DELPHI12_UP         Defined when compiling with Delphi 2009 for Win32 or higher
-  DELPHI2009_UP       Alias for DELPHI12_UP
-  DELPHI14_UP         Defined when compiling with Delphi 2010 for Win32 or higher
-  DELPHI2010_UP       Alias for DELPHI14_UP
-  DELPHI15_UP         Defined when compiling with Delphi XE for Win32 or higher
-  DELPHIXE_UP         Alias for DELPHI15_UP
-  DELPHI16_UP         Defined when compiling with Delphi XE2 for Win32 or higher
-  DELPHIXE2_UP        Alias for DELPHI16_UP
-  DELPHI17_UP         Defined when compiling with Delphi XE3 for Win32 or higher
-  DELPHIXE3_UP        Alias for DELPHI17_UP
-  DELPHI18_UP         Defined when compiling with Delphi XE4 for Win32 or higher
-  DELPHIXE4_UP        Alias for DELPHI18_UP
-  DELPHI19_UP         Defined when compiling with Delphi XE5 for Win32 or higher
-  DELPHIXE5_UP        Alias for DELPHI19_UP
-  DELPHI20_UP         Defined when compiling with Delphi XE6 for Win32 or higher
-  DELPHIXE6_UP        Alias for DELPHI20_UP
-  DELPHI21_UP         Defined when compiling with Delphi XE7 for Win32 or higher
-  DELPHIXE7_UP        Alias for DELPHI21_UP
-  DELPHI22_UP         Defined when compiling with Delphi XE8 for Win32 or higher
-  DELPHIXE8_UP        Alias for DELPHI22_UP
-  DELPHI23_UP         Defined when compiling with Delphi 10 for Win32 or higher
-  DELPHIX_SEATTLE_UP  Alias for DELPHI23_UP
-  DELPHI24_UP         Defined when compiling with Delphi 10.1 for Win32 or higher
-  DELPHIX_BERLIN_UP   Alias for DELPHI24_UP
-  DELPHI25_UP         Defined when compiling with Delphi 10.2 for Win32 or higher
-  DELPHIX_TOKYO_UP    Alias for DELPHI25_UP
-  DELPHI26_UP         Defined when compiling with Delphi 10.3 for Win32 or higher
-  DELPHIX_RIO_UP      Alias for DELPHI26_UP
+  DELPHI1                Defined when compiling with Delphi 1 (Codename WASABI/MANGO)
+  DELPHI2                Defined when compiling with Delphi 2 (Codename POLARIS)
+  DELPHI3                Defined when compiling with Delphi 3 (Codename IVORY)
+  DELPHI4                Defined when compiling with Delphi 4 (Codename ALLEGRO)
+  DELPHI5                Defined when compiling with Delphi 5 (Codename ARGUS)
+  DELPHI6                Defined when compiling with Delphi 6 (Codename ILLIAD)
+  DELPHI7                Defined when compiling with Delphi 7 (Codename AURORA)
+  DELPHI8                Defined when compiling with Delphi 8 (Codename OCTANE)
+  DELPHI2005             Defined when compiling with Delphi 2005 (Codename DIAMONDBACK)
+  DELPHI9                Alias for DELPHI2005
+  DELPHI10               Defined when compiling with Delphi 2006 (Codename DEXTER)
+  DELPHI2006             Alias for DELPHI10
+  DELPHI11               Defined when compiling with Delphi 2007 for Win32 (Codename SPACELY)
+  DELPHI2007             Alias for DELPHI11
+  DELPHI12               Defined when compiling with Delphi 2009 for Win32 (Codename TIBURON)
+  DELPHI2009             Alias for DELPHI12
+  DELPHI14               Defined when compiling with Delphi 2010 for Win32 (Codename WEAVER)
+  DELPHI2010             Alias for DELPHI14
+  DELPHI15               Defined when compiling with Delphi XE for Win32 (Codename FULCRUM)
+  DELPHIXE               Alias for DELPHI15
+  DELPHI16               Defined when compiling with Delphi XE2 for Win32 (Codename PULSAR)
+  DELPHIXE2              Alias for DELPHI16
+  DELPHI17               Defined when compiling with Delphi XE3 for Win32 (Codename WATERDRAGON)
+  DELPHIXE3              Alias for DELPHI17
+  DELPHI18               Defined when compiling with Delphi XE4 for Win32 (Codename QUINTESSENCE)
+  DELPHIXE4              Alias for DELPHI18
+  DELPHI19               Defined when compiling with Delphi XE5 for Win32 (Codename ZEPHYR)
+  DELPHIXE5              Alias for DELPHI19
+  DELPHI20               Defined when compiling with Delphi XE6 for Win32 (Codename PROTEUS)
+  DELPHIXE6              Alias for DELPHI20
+  DELPHI21               Defined when compiling with Delphi XE7 for Win32 (Codename CARPATHIA)
+  DELPHIXE7              Alias for DELPHI21
+  DELPHI22               Defined when compiling with Delphi XE8 for Win32 (Codename ELBRUS)
+  DELPHIXE8              Alias for DELPHI22
+  DELPHI23               Defined when compiling with Delphi 10 for Win32 (Codename AITANA)
+  DELPHIX_SEATTLE        Alias for DELPHI23
+  DELPHI24               Defined when compiling with Delphi 10.1 for Win32 (Codename BIGBEN)
+  DELPHIX_BERLIN         Alias for DELPHI24
+  DELPHI25               Defined when compiling with Delphi 10.2 for Win32 (Codename GODZILLA)
+  DELPHIX_TOKYO          Alias for DELPHI25
+  DELPHI26               Defined when compiling with Delphi 10.3 for Win32 (Codename CARNIVAL)
+  DELPHIX_RIO            Alias for DELPHI26
+  DELPHI27               Defined when compiling with Delphi 10.4 for Win32 (Codename DENALI)
+  DELPHIX_SYDNEY         Alias for DELPHI27
+  DELPHI28               Defined when compiling with Delphi 11 for Win32 (Codename OLYMPUS)
+  DELPHIX_ALEXANDRIA     Alias for DELPHI28
+  DELPHI29               Defined when compiling with Delphi 12 for Win32 (Codename YUKON)
+  DELPHI_ATHENS          Alias for DELPHI29
+  DELPHI37               Defined when compiling with Delphi 13 for Win32 (Codename GANYMEDE)
+  DELPHI_FLORENCE        Alias for DELPHI37
+  DELPHI1_UP             Defined when compiling with Delphi 1 or higher
+  DELPHI2_UP             Defined when compiling with Delphi 2 or higher
+  DELPHI3_UP             Defined when compiling with Delphi 3 or higher
+  DELPHI4_UP             Defined when compiling with Delphi 4 or higher
+  DELPHI5_UP             Defined when compiling with Delphi 5 or higher
+  DELPHI6_UP             Defined when compiling with Delphi 6 or higher
+  DELPHI7_UP             Defined when compiling with Delphi 7 or higher
+  DELPHI8_UP             Defined when compiling with Delphi 8 or higher
+  DELPHI2005_UP          Defined when compiling with Delphi 2005 or higher
+  DELPHI9_UP             Alias for DELPHI2005_UP
+  DELPHI10_UP            Defined when compiling with Delphi 2006 or higher
+  DELPHI2006_UP          Alias for DELPHI10_UP
+  DELPHI11_UP            Defined when compiling with Delphi 2007 for Win32 or higher
+  DELPHI2007_UP          Alias for DELPHI11_UP
+  DELPHI12_UP            Defined when compiling with Delphi 2009 for Win32 or higher
+  DELPHI2009_UP          Alias for DELPHI12_UP
+  DELPHI14_UP            Defined when compiling with Delphi 2010 for Win32 or higher
+  DELPHI2010_UP          Alias for DELPHI14_UP
+  DELPHI15_UP            Defined when compiling with Delphi XE for Win32 or higher
+  DELPHIXE_UP            Alias for DELPHI15_UP
+  DELPHI16_UP            Defined when compiling with Delphi XE2 for Win32 or higher
+  DELPHIXE2_UP           Alias for DELPHI16_UP
+  DELPHI17_UP            Defined when compiling with Delphi XE3 for Win32 or higher
+  DELPHIXE3_UP           Alias for DELPHI17_UP
+  DELPHI18_UP            Defined when compiling with Delphi XE4 for Win32 or higher
+  DELPHIXE4_UP           Alias for DELPHI18_UP
+  DELPHI19_UP            Defined when compiling with Delphi XE5 for Win32 or higher
+  DELPHIXE5_UP           Alias for DELPHI19_UP
+  DELPHI20_UP            Defined when compiling with Delphi XE6 for Win32 or higher
+  DELPHIXE6_UP           Alias for DELPHI20_UP
+  DELPHI21_UP            Defined when compiling with Delphi XE7 for Win32 or higher
+  DELPHIXE7_UP           Alias for DELPHI21_UP
+  DELPHI22_UP            Defined when compiling with Delphi XE8 for Win32 or higher
+  DELPHIXE8_UP           Alias for DELPHI22_UP
+  DELPHI23_UP            Defined when compiling with Delphi 10 for Win32 or higher
+  DELPHIX_SEATTLE_UP     Alias for DELPHI23_UP
+  DELPHI24_UP            Defined when compiling with Delphi 10.1 for Win32 or higher
+  DELPHIX_BERLIN_UP      Alias for DELPHI24_UP
+  DELPHI25_UP            Defined when compiling with Delphi 10.2 for Win32 or higher
+  DELPHIX_TOKYO_UP       Alias for DELPHI25_UP
+  DELPHI26_UP            Defined when compiling with Delphi 10.3 for Win32 or higher
+  DELPHIX_RIO_UP         Alias for DELPHI26_UP
+  DELPHI27_UP            Defined when compiling with Delphi 10.4 for Win32 or higher
+  DELPHIX_SYDNEY_UP      Alias for DELPHI27_UP
+  DELPHI28_UP            Defined when compiling with Delphi 11 for Win32 or higher
+  DELPHIX_ALEXANDRIA_UP  Alias for DELPHI28_UP
+  DELPHI29_UP            Defined when compiling with Delphi 12 for Win32 or higher
+  DELPHI_ATHENS_UP       Alias for DELPHI29_UP
+  DELPHI37_UP            Defined when compiling with Delphi 13 for Win32 or higher
+  DELPHI_FLORENCE_UP     Alias for DELPHI37_UP
 
 
 - Kylix Versions
@@ -253,6 +270,10 @@
   DELPHICOMPILER24     Defined when compiling with Delphi Personality of BDS 18.0
   DELPHICOMPILER25     Defined when compiling with Delphi Personality of BDS 19.0
   DELPHICOMPILER26     Defined when compiling with Delphi Personality of BDS 20.0
+  DELPHICOMPILER27     Defined when compiling with Delphi Personality of BDS 21.0
+  DELPHICOMPILER28     Defined when compiling with Delphi Personality of BDS 22.0
+  DELPHICOMPILER29     Defined when compiling with Delphi Personality of BDS 23.0
+  DELPHICOMPILER37     Defined when compiling with Delphi Personality of BDS 37.0
   DELPHICOMPILER1_UP   Defined when compiling with Delphi 1 or higher
   DELPHICOMPILER2_UP   Defined when compiling with Delphi 2 or higher
   DELPHICOMPILER3_UP   Defined when compiling with Delphi 3 or higher
@@ -278,6 +299,10 @@
   DELPHICOMPILER24_UP  Defined when compiling with Delphi 10.1 for Win32 or higher
   DELPHICOMPILER25_UP  Defined when compiling with Delphi 10.2 for Win32 or higher
   DELPHICOMPILER26_UP  Defined when compiling with Delphi 10.3 for Win32 or higher
+  DELPHICOMPILER27_UP  Defined when compiling with Delphi 10.4 for Win32 or higher
+  DELPHICOMPILER28_UP  Defined when compiling with Delphi 11 for Win32 or higher
+  DELPHICOMPILER29_UP  Defined when compiling with Delphi 12 for Win32 or higher
+  DELPHICOMPILER37_UP  Defined when compiling with Delphi 13 for Win32 or higher
 
 
 - C++Builder Versions
@@ -308,7 +333,11 @@
   BCB23        Defined when compiling with C++Builder Personality of RAD Studio 10 Seattle (also known as C++Builder 10 Seattle) (Codename AITANA)
   BCB24        Defined when compiling with C++Builder Personality of RAD Studio 10.1 Berlin (also known as C++Builder 10.1 Berlin) (Codename BIGBEN)
   BCB25        Defined when compiling with C++Builder Personality of RAD Studio 10.2 Tokyo (also known as C++Builder 10.2 Tokyo) (Codename GODZILLA)
-  BCB26        Defined when compiling with C++Builder Personality of RAD Studio 10.3 Rio (also known as C++Builder 10.3) (Codename CARNIVAL)
+  BCB26        Defined when compiling with C++Builder Personality of RAD Studio 10.3 Rio (also known as C++Builder 10.3 Rio) (Codename CARNIVAL)
+  BCB27        Defined when compiling with C++Builder Personality of RAD Studio 10.4 Sydney (also known as C++Builder 10.4 Sydney) (Codename DENALI)
+  BCB28        Defined when compiling with C++Builder Personality of RAD Studio 11 Alexandria (also known as C++Builder 11 Alexandria) (Codename OLYMPUS)
+  BCB29        Defined when compiling with C++Builder Personality of RAD Studio 12 Athens (also known as C++Builder 12 Athens) (Codename YUKON)
+  BCB37        Defined when compiling with C++Builder Personality of RAD Studio 13 Florence (also known as C++Builder 13 Florence) (Codename GANYMEDE)
   BCB1_UP      Defined when compiling with C++Builder 1 or higher
   BCB3_UP      Defined when compiling with C++Builder 3 or higher
   BCB4_UP      Defined when compiling with C++Builder 4 or higher
@@ -330,6 +359,10 @@
   BCB24_UP     Defined when compiling with C++Builder Personality of RAD Studio 10.1 or higher
   BCB25_UP     Defined when compiling with C++Builder Personality of RAD Studio 10.2 or higher
   BCB26_UP     Defined when compiling with C++Builder Personality of RAD Studio 10.3 or higher
+  BCB27_UP     Defined when compiling with C++Builder Personality of RAD Studio 10.4 or higher
+  BCB28_UP     Defined when compiling with C++Builder Personality of RAD Studio 11 or higher
+  BCB29_UP     Defined when compiling with C++Builder Personality of RAD Studio 12 or higher
+  BCB37_UP     Defined when compiling with C++Builder Personality of RAD Studio 13 or higher
 
 
 - RAD Studio / Borland Developer Studio Versions
@@ -362,6 +395,10 @@
   BDS18        Defined when compiling with BDS 18.0 (Embarcadero RAD Studio 10.1) (Codename BIGBEN)
   BDS19        Defined when compiling with BDS 19.0 (Embarcadero RAD Studio 10.2) (Codename GODZILLA)
   BDS20        Defined when compiling with BDS 20.0 (Embarcadero RAD Studio 10.3) (Codename CARNIVAL)
+  BDS21        Defined when compiling with BDS 21.0 (Embarcadero RAD Studio 10.4) (Codename DENALI)
+  BDS22        Defined when compiling with BDS 22.0 (Embarcadero RAD Studio 11) (Codename OLYMPUS)
+  BDS23        Defined when compiling with BDS 23.0 (Embarcadero RAD Studio 12) (Codename YUKON)
+  BDS37        Defined when compiling with BDS 37.0 (Embarcadero RAD Studio 13) (Codename GANYMEDE)
   BDS2_UP      Defined when compiling with BDS 2.0 or higher
   BDS3_UP      Defined when compiling with BDS 3.0 or higher
   BDS4_UP      Defined when compiling with BDS 4.0 or higher
@@ -380,6 +417,10 @@
   BDS18_UP     Defined when compiling with BDS 18.0 or higher
   BDS19_UP     Defined when compiling with BDS 19.0 or higher
   BDS20_UP     Defined when compiling with BDS 20.0 or higher
+  BDS21_UP     Defined when compiling with BDS 21.0 or higher
+  BDS22_UP     Defined when compiling with BDS 22.0 or higher
+  BDS23_UP     Defined when compiling with BDS 23.0 or higher
+  BDS37_UP     Defined when compiling with BDS 37.0 or higher
 
 - Compiler Versions
 
@@ -417,6 +458,10 @@
   COMPILER24     Defined when compiling with Delphi or C++Builder Personalities of BDS 18.0
   COMPILER25     Defined when compiling with Delphi or C++Builder Personalities of BDS 19.0
   COMPILER26     Defined when compiling with Delphi or C++Builder Personalities of BDS 20.0
+  COMPILER27     Defined when compiling with Delphi or C++Builder Personalities of BDS 21.0
+  COMPILER28     Defined when compiling with Delphi or C++Builder Personalities of BDS 22.0
+  COMPILER29     Defined when compiling with Delphi or C++Builder Personalities of BDS 23.0
+  COMPILER37     Defined when compiling with Delphi or C++Builder Personalities of BDS 37.0
   COMPILER1_UP   Defined when compiling with Delphi 1 or higher
   COMPILER2_UP   Defined when compiling with Delphi 2 or C++Builder 1 or higher
   COMPILER3_UP   Defined when compiling with Delphi 3 or higher
@@ -443,6 +488,10 @@
   COMPILER24_UP  Defined when compiling with Delphi or C++Builder Personalities of BDS 18.0 or higher
   COMPILER25_UP  Defined when compiling with Delphi or C++Builder Personalities of BDS 19.0 or higher
   COMPILER26_UP  Defined when compiling with Delphi or C++Builder Personalities of BDS 20.0 or higher
+  COMPILER27_UP  Defined when compiling with Delphi or C++Builder Personalities of BDS 21.0 or higher
+  COMPILER28_UP  Defined when compiling with Delphi or C++Builder Personalities of BDS 22.0 or higher
+  COMPILER29_UP  Defined when compiling with Delphi or C++Builder Personalities of BDS 23.0 or higher
+  COMPILER37_UP  Defined when compiling with Delphi or C++Builder Personalities of BDS 37.0 or higher
 
 
 - RTL Versions
@@ -486,6 +535,10 @@
   RTL310_UP     Defined when compiling with Delphi or C++Builder Personalities of BDS 18.0 or higher
   RTL320_UP     Defined when compiling with Delphi or C++Builder Personalities of BDS 19.0 or higher
   RTL330_UP     Defined when compiling with Delphi or C++Builder Personalities of BDS 20.0 or higher
+  RTL340_UP     Defined when compiling with Delphi or C++Builder Personalities of BDS 21.0 or higher
+  RTL350_UP     Defined when compiling with Delphi or C++Builder Personalities of BDS 22.0 or higher
+  RTL360_UP     Defined when compiling with Delphi or C++Builder Personalities of BDS 23.0 or higher
+  RTL370_UP     Defined when compiling with Delphi or C++Builder Personalities of BDS 37.0 or higher
 
 
 - CLR Versions
@@ -553,6 +606,9 @@
   SUPPORTS_FINAL                 Compiler supports final keyword (D9.NET, D10+)
   SUPPORTS_METHODINFO            Compiler supports the METHODINFO directives (D10+)
   SUPPORTS_GENERICS              Compiler supports generic implementations (D11.NET, D12+)
+  SUPPORTS_GENERIC_TYPES         Compiler supports generic implementations of types (D11.NET, D12+, FPC)
+  SUPPORTS_GENERIC_METHODS       Compiler supports generic implementations of methods (D11.NET, D12+, FPC)
+  SUPPORTS_GENERIC_ROUTINES      Compiler supports generic implementations of global functions/procedures (FPC)
   SUPPORTS_DEPRECATED_DETAILS    Compiler supports additional text for the deprecated directive (D11.NET, D12+)
   ACCEPT_DEPRECATED              Compiler supports or ignores the deprecated directive (D6+/BCB6+/FPC)
   ACCEPT_PLATFORM                Compiler supports or ignores the platform directive (D6+/BCB6+/FPC)
@@ -563,10 +619,10 @@
   SUPPORTS_DEPRECATED_WARNINGS   Compiler supports deprecated warnings (D6+/BCB6+)
   SUPPORTS_LIBRARY_WARNINGS      Compiler supports library warnings (D6+/BCB6+)
   SUPPORTS_PLATFORM_WARNINGS     Compiler supports platform warnings (D6+/BCB6+)
-  SUPPORTS_UNSAFE_WARNINGS       Compiler supports unsafe warnings (D7)
-  SUPPORTS_WEAKPACKAGEUNIT       Compiler supports the WEAKPACKAGEUNIT directive
-  SUPPORTS_COMPILETIME_MESSAGES  Compiler supports the MESSAGE directive
-  SUPPORTS_PACKAGES              Compiler supports Packages
+  SUPPORTS_UNSAFE_WARNINGS       Compiler supports unsafe warnings (D7+)
+  SUPPORTS_WEAKPACKAGEUNIT       Compiler supports the WEAKPACKAGEUNIT directive (D3+)
+  SUPPORTS_COMPILETIME_MESSAGES  Compiler supports the MESSAGE directive (D6+)
+  SUPPORTS_PACKAGES              Compiler supports Packages (D1+)
   HAS_UNIT_LIBC                  Unit Libc exists (Kylix, FPC on Linux/x86)
   HAS_UNIT_RTLCONSTS             Unit RTLConsts exists (D6+/BCB6+/FPC)
   HAS_UNIT_TYPES                 Unit Types exists (D6+/BCB6+/FPC)
@@ -580,14 +636,20 @@
   HAS_UNIT_PNGIMAGE              Unit PngImage exists (D12+)
   HAS_UNIT_CHARACTER             Unit Character exists (D12+)
   XPLATFORM_RTL                  The RTL supports crossplatform function names (e.g. RaiseLastOSError) (D6+/BCB6+/FPC)
+  SUPPORTS_TYPED_POINTERMATH     Compiler supports arithmetic operations on typed pointers (D12+)
+  SUPPORTS_STRINGCHECKS          Compiler supports the STRINGCHECKS directive (D12+)
   SUPPORTS_UNICODE               string type is aliased to an unicode string (WideString or UnicodeString) (DX.NET, D12+)
   SUPPORTS_UNICODE_STRING        Compiler supports UnicodeString (D12+)
   SUPPORTS_INT_ALIASES           Types Int8, Int16, Int32, UInt8, UInt16 and UInt32 are defined in the unit System (D12+)
   HAS_UNIT_RTTI                  Unit RTTI is available (D14+)
+  SUPPORTS_EXTENDED_RTTI         Compiler supports the extended RTTI directive (D14+)
   SUPPORTS_CAST_INTERFACE_TO_OBJ The compiler supports casts from interfaces to objects (D14+)
   SUPPORTS_DELAYED_LOADING       The compiler generates stubs for delaying imported function loads (D14+)
   HAS_UNIT_REGULAREXPRESSIONSAPI Unit RegularExpressionsAPI is available (D15+)
+  HAS_UNITSCOPE                  Has unit scope, i.e. System.Classes instead of Classes (D16+)
   HAS_UNIT_SYSTEM_UITYPES        Unit System.UITypes is available (D16+)
+  HAS_UNIT_SYSTEM_ZIP            Unit System.Zip is available (D16+)
+  HAS_UNIT_SYSTEM_ZLIB           Unit System.ZLib is available (D16+)
   HAS_UNIT_SYSTEM_ACTIONS        Unit System.Actions is available (D17+)
   DEPRECATED_SYSUTILS_ANSISTRINGS  AnsiString functions from SysUtils are deprecated and moved to System.AnsiStrings (D18+)
   HAS_PROPERTY_STYLEELEMENTS     TControl has a StyleElements property (D17+)
@@ -595,10 +657,15 @@
   HAS_EARGUMENTEXCEPTION         Exception class EArgumentException is available (D14+)
   HAS_ENOTIMPLEMENTED            Exception class ENotImplemented is available (D15+)
   HAS_UNIT_VCL_THEMES            Unit Vcl.Themes is available (D16+)
+  SUPPORTS_EXCESSPRECISION       Compiler supports the EXCESSPRECISION directive (D16+)
+  HAS_TSTRINGS_ENCODING          RTL supports TStrings.Encoding (D16+)
+  EXTENDED_IS_DOUBLE_ALIAS       Compiler uses Double instead of Extended (64 bit D16+)
   HAS_UNIT_UXTHEME               Unit (Vcl.)UxTheme is available (D7+)
   HAS_EXCEPTION_STACKTRACE       Exception class has the StackTrace propery (D12+)
   SUPPORTS_LEGACYIFEND           Compiler supports the LEGACYIFEND directive (D17+)
   DEPRECATED_TCHARACTER          TCharacter is deprecated and replaced by a record helper on Char (D18+)
+  HAS_PROPERTY_OLDCREATEORDER    The OldCreateOrder property is available (D5 - D27)
+  SUPPORTS_SCOPEDENUMS           Compiler supports the SCOPEDENUMS directive and enumerations can be scoped (D12+)
 
 
 - Compiler Settings
@@ -636,29 +703,41 @@
 { Set FreePascal to Delphi mode }
 {$IFDEF FPC}
   {$MODE DELPHI}
-  {$ASMMODE Intel}
+  // Assembler mode Intel is only available for the x86 CPU family
+  {$IF DEFINED(CPUI8086) OR DEFINED(CPUI386) OR DEFINED(CPUX86_64)}
+    {$ASMMODE Intel}
+  {$IFEND}
   {$UNDEF BORLAND}
   {$DEFINE CPUASM}
    // FPC defines CPU32, CPU64 and Unix automatically
 {$ENDIF}
 
+{$IFDEF ELEMENTS}
+  // Oxygene's assembly syntax is very different; Delphi/FPC asm blocks will not compile.
+  // PurePascal code sections should be used instead.
+  {$UNDEF CPUASM}
+  {$DEFINE PUREPASCAL}
+
+  {$UNDEF BORLAND}
+{$ENDIF}
+
 {$IFDEF BORLAND}
   {$IFDEF LINUX}
     {$IFDEF VER140} // Only under Delphi 6, LINUX implies Kylix
-    {$DEFINE KYLIX}
+      {$DEFINE KYLIX}
     {$ENDIF}
   {$ENDIF LINUX}
   {$IFNDEF CLR}
     {$IFNDEF CPUX86}
       // CPUX86 is not defined, which means it most likely is a 64 bits compiler.
       // However, this is only the case if either of two other symbols are defined:
-      // http://docwiki.embarcadero.com/RADStudio/Seattle/en/Conditional_compilation_%28Delphi%29
+      // http://docwiki.embarcadero.com/RADStudio/en/Conditional_compilation_%28Delphi%29
       {$DEFINE CPU64}
       {$DEFINE DELPHI64_TEMPORARY}
       {$IFNDEF CPUX64}
         {$IFNDEF CPU64BITS}
           {$DEFINE CPU386}  // None of the two 64-bits symbols are defined, assume this is 32-bit
-          {$DEFINE CPU32}   
+          {$DEFINE CPU32}
           {$UNDEF CPU64}
           {$UNDEF DELPHI64_TEMPORARY}
         {$ENDIF ~CPU64BITS}
@@ -667,15 +746,6 @@
       {$DEFINE CPU386}
       {$DEFINE CPU32}
     {$ENDIF ~CPUX86}
-
-    // The ASSEMBLER symbol appeared with Delphi 7
-    {$IFNDEF COMPILER7_UP}
-      {$DEFINE CPUASM}
-    {$ELSE}
-      {$IFDEF ASSEMBLER}
-        {$DEFINE CPUASM}
-      {$ENDIF ASSEMBLER}
-    {$ENDIF ~COMPILER7_UP}    
   {$ENDIF ~CLR}
 {$ENDIF BORLAND}
 
@@ -1045,7 +1115,7 @@
         {$DEFINE BCB25}
       {$ELSE}
         {$DEFINE DELPHI25}
-        {$DEFINE DELPHIX_TOKYO}  // synonym to DELPHI25
+        {$DEFINE DELPHIX_TOKYO} // synonym to DELPHI25
         {$DEFINE DELPHICOMPILER25}
       {$ENDIF BCB}
       {$DEFINE RTL320_UP}
@@ -1060,24 +1130,85 @@
         {$DEFINE BCB26}
       {$ELSE}
         {$DEFINE DELPHI26}
-        {$DEFINE DELPHIX_RIO}  // synonym to DELPHI26
+        {$DEFINE DELPHIX_RIO} // synonym to DELPHI26
         {$DEFINE DELPHICOMPILER26}
       {$ENDIF BCB}
       {$DEFINE RTL330_UP}
       {$UNDEF UNKNOWN_COMPILER_VERSION}
     {$ENDIF VER330}
 
+    {$IFDEF VER340} // RAD Studio 10.4
+      {$DEFINE BDS}
+      {$DEFINE BDS21}
+      {$DEFINE COMPILER27}
+      {$IFDEF BCB}
+        {$DEFINE BCB27}
+      {$ELSE}
+        {$DEFINE DELPHI27}
+        {$DEFINE DELPHIX_SYDNEY} // synonym to DELPHI27
+        {$DEFINE DELPHICOMPILER27}
+      {$ENDIF BCB}
+      {$DEFINE RTL340_UP}
+      {$UNDEF UNKNOWN_COMPILER_VERSION}
+    {$ENDIF VER340}
+
+    {$IFDEF VER350} // RAD Studio 11
+      {$DEFINE BDS}
+      {$DEFINE BDS22}
+      {$DEFINE COMPILER28}
+      {$IFDEF BCB}
+        {$DEFINE BCB28}
+      {$ELSE}
+        {$DEFINE DELPHI28}
+        {$DEFINE DELPHIX_ALEXANDRIA} // synonym to DELPHI28
+        {$DEFINE DELPHICOMPILER28}
+      {$ENDIF BCB}
+      {$DEFINE RTL350_UP}
+      {$UNDEF UNKNOWN_COMPILER_VERSION}
+    {$ENDIF VER350}
+
+    {$IFDEF VER360} // RAD Studio 12
+      {$DEFINE BDS}
+      {$DEFINE BDS23}
+      {$DEFINE COMPILER29}
+      {$IFDEF BCB}
+        {$DEFINE BCB29}
+      {$ELSE}
+        {$DEFINE DELPHI29}
+        {$DEFINE DELPHI_ATHENS} // synonym to DELPHI29
+        {$DEFINE DELPHICOMPILER29}
+      {$ENDIF BCB}
+      {$DEFINE RTL360_UP}
+      {$UNDEF UNKNOWN_COMPILER_VERSION}
+    {$ENDIF VER360}
+
+    {$IFDEF VER370} // RAD Studio 13
+      {$DEFINE BDS}
+      {$DEFINE BDS37}
+      {$DEFINE COMPILER37}
+      {$IFDEF BCB}
+        {$DEFINE BCB37}
+      {$ELSE}
+        {$DEFINE DELPHI37}
+        {$DEFINE DELPHI_FLORENCE} // synonym to DELPHI37
+        {$DEFINE DELPHICOMPILER37}
+      {$ENDIF BCB}
+      {$DEFINE RTL370_UP}
+      {$UNDEF UNKNOWN_COMPILER_VERSION}
+    {$ENDIF VER370}
+
     {$IFDEF UNKNOWN_COMPILER_VERSION} // adjust for newer version (always use latest version)
       {$DEFINE BDS}
-      {$DEFINE BDS20}
-      {$DEFINE COMPILER26}
+      {$DEFINE BDS37}
+      {$DEFINE COMPILER37}
       {$IFDEF BCB}
-        {$DEFINE BCB26}
+        {$DEFINE BCB37}
       {$ELSE}
-        {$DEFINE DELPHI26}
-        {$DEFINE DELPHICOMPILER26}
+        {$DEFINE DELPHI37}
+        {$DEFINE DELPHI_FLORENCE} // synonym to DELPHI37
+        {$DEFINE DELPHICOMPILER37}
       {$ENDIF BCB}
-      {$DEFINE RTL330_UP}
+      {$DEFINE RTL370_UP}
       {$UNDEF UNKNOWN_COMPILER_VERSION}
     {$ENDIF}
 
@@ -1094,9 +1225,74 @@
 {$ENDIF BORLAND}
 
 {------------------------------------------------------------------------------}
+{ Oxygene support                                                              }
+{ Since largely a superset of Delphi, define macros expecting Delphi           }
+{------------------------------------------------------------------------------}
+{$IFDEF ELEMENTS}
+  // CLR and NETSTANDARD or NETCORE are auto-defined
+  // LINUX is defined for both Linux AND Android
+  // https://docs.elementscompiler.com/Compiler/ConditionalDefines/
+
+  {$IFDEF CLR}
+    // See https://docs.elementscompiler.com/Compiler/ConditionalDefines/ for
+    // macros defining various .Net related tech, eg Classic / Standard / Mono / .Net Core
+    {$DEFINE CLR20}
+  {$ENDIF}
+
+  // I386, X86_64, and ARM64 are auto-defined 
+  {$IFDEF I386}
+    {$DEFINE CPU386}
+    {$DEFINE CPU32}
+  {$ENDIF}
+  {$IFDEF X86_64}
+    {$DEFINE CPU64}
+    {$DEFINE CPU64BITS}
+    {$DEFINE CPUX64}
+  {$ENDIF}
+  {$IFDEF ARM64}
+    {$DEFINE CPU64}
+    {$DEFINE CPU64BITS}
+    {$DEFINE CPUARM64}
+  {$ENDIF}
+
+  // Platform compatibility mappings
+  // Elements auto-defines: WINDOWS, LINUX, DARWIN (Island); MACOS, IOS, etc (Cocoa)
+  {$IFDEF WINDOWS}
+    {$IFNDEF MSWINDOWS}
+      {$DEFINE MSWINDOWS}
+    {$ENDIF}
+    {$IFDEF CPU64}
+      {$DEFINE WIN64}
+    {$ELSE}
+      {$DEFINE WIN32}
+    {$ENDIF}
+  {$ENDIF}
+
+  // Add defines for current Delphi, since most code will wrap against specific Delphi version
+  // Regard Oxygene as a superset (minor differences for legacy language features)
+  // Note: OXYGENE is auto-defined by the compiler
+
+  {$DEFINE BDS}
+  {$DEFINE DELPHI}
+  {$DEFINE DELPHICOMPILER}
+
+  {$UNDEF UNKNOWN_COMPILER_VERSION}
+
+  {$DEFINE BDS37}
+  {$DEFINE COMPILER37}
+  {$DEFINE DELPHI37}
+  {$DEFINE DELPHI_FLORENCE} // synonym to DELPHI37
+  {$DEFINE DELPHICOMPILER37}
+{$ENDIF}
+
+{------------------------------------------------------------------------------}
 { DELPHIX_UP from DELPHIX mappings                                             }
 {------------------------------------------------------------------------------}
 
+{$IFDEF DELPHI37} {$DEFINE DELPHI37_UP} {$ENDIF}
+{$IFDEF DELPHI29} {$DEFINE DELPHI29_UP} {$ENDIF}
+{$IFDEF DELPHI28} {$DEFINE DELPHI28_UP} {$ENDIF}
+{$IFDEF DELPHI27} {$DEFINE DELPHI27_UP} {$ENDIF}
 {$IFDEF DELPHI26} {$DEFINE DELPHI26_UP} {$ENDIF}
 {$IFDEF DELPHI25} {$DEFINE DELPHI25_UP} {$ENDIF}
 {$IFDEF DELPHI24} {$DEFINE DELPHI24_UP} {$ENDIF}
@@ -1126,6 +1322,26 @@
 {------------------------------------------------------------------------------}
 { DELPHIX_UP from DELPHIX_UP mappings                                          }
 {------------------------------------------------------------------------------}
+
+{$IFDEF DELPHI37_UP}
+  {$DEFINE DELPHI_FLORENCE_UP} // synonym to DELPHI37_UP
+  {$DEFINE DELPHI29_UP}
+{$ENDIF}
+
+{$IFDEF DELPHI29_UP}
+  {$DEFINE DELPHI_ATHENS_UP} // synonym to DELPHI29_UP
+  {$DEFINE DELPHI28_UP}
+{$ENDIF}
+
+{$IFDEF DELPHI28_UP}
+  {$DEFINE DELPHIX_ALEXANDRIA_UP} // synonym to DELPHI28_UP
+  {$DEFINE DELPHI27_UP}
+{$ENDIF}
+
+{$IFDEF DELPHI27_UP}
+  {$DEFINE DELPHIX_SYDNEY_UP} // synonym to DELPHI27_UP
+  {$DEFINE DELPHI26_UP}
+{$ENDIF}
 
 {$IFDEF DELPHI26_UP}
   {$DEFINE DELPHIX_RIO_UP} // synonym to DELPHI26_UP
@@ -1224,6 +1440,10 @@
 { BCBX_UP from BCBX mappings                                                   }
 {------------------------------------------------------------------------------}
 
+{$IFDEF BCB37} {$DEFINE BCB37_UP} {$ENDIF}
+{$IFDEF BCB29} {$DEFINE BCB29_UP} {$ENDIF}
+{$IFDEF BCB28} {$DEFINE BCB28_UP} {$ENDIF}
+{$IFDEF BCB27} {$DEFINE BCB27_UP} {$ENDIF}
 {$IFDEF BCB26} {$DEFINE BCB26_UP} {$ENDIF}
 {$IFDEF BCB25} {$DEFINE BCB25_UP} {$ENDIF}
 {$IFDEF BCB24} {$DEFINE BCB24_UP} {$ENDIF}
@@ -1250,6 +1470,10 @@
 { BCBX_UP from BCBX_UP mappings                                                }
 {------------------------------------------------------------------------------}
 
+{$IFDEF BCB37_UP} {$DEFINE BCB29_UP} {$ENDIF}
+{$IFDEF BCB29_UP} {$DEFINE BCB28_UP} {$ENDIF}
+{$IFDEF BCB28_UP} {$DEFINE BCB27_UP} {$ENDIF}
+{$IFDEF BCB27_UP} {$DEFINE BCB26_UP} {$ENDIF}
 {$IFDEF BCB26_UP} {$DEFINE BCB25_UP} {$ENDIF}
 {$IFDEF BCB25_UP} {$DEFINE BCB24_UP} {$ENDIF}
 {$IFDEF BCB24_UP} {$DEFINE BCB23_UP} {$ENDIF}
@@ -1275,6 +1499,10 @@
 { BDSX_UP from BDSX mappings                                                   }
 {------------------------------------------------------------------------------}
 
+{$IFDEF BDS37} {$DEFINE BDS37_UP} {$ENDIF}
+{$IFDEF BDS23} {$DEFINE BDS23_UP} {$ENDIF}
+{$IFDEF BDS22} {$DEFINE BDS22_UP} {$ENDIF}
+{$IFDEF BDS21} {$DEFINE BDS21_UP} {$ENDIF}
 {$IFDEF BDS20} {$DEFINE BDS20_UP} {$ENDIF}
 {$IFDEF BDS19} {$DEFINE BDS19_UP} {$ENDIF}
 {$IFDEF BDS18} {$DEFINE BDS18_UP} {$ENDIF}
@@ -1298,6 +1526,10 @@
 { BDSX_UP from BDSX_UP mappings                                                }
 {------------------------------------------------------------------------------}
 
+{$IFDEF BDS37_UP} {$DEFINE BDS23_UP} {$ENDIF}
+{$IFDEF BDS23_UP} {$DEFINE BDS22_UP} {$ENDIF}
+{$IFDEF BDS22_UP} {$DEFINE BDS21_UP} {$ENDIF}
+{$IFDEF BDS21_UP} {$DEFINE BDS20_UP} {$ENDIF}
 {$IFDEF BDS20_UP} {$DEFINE BDS19_UP} {$ENDIF}
 {$IFDEF BDS19_UP} {$DEFINE BDS18_UP} {$ENDIF}
 {$IFDEF BDS18_UP} {$DEFINE BDS17_UP} {$ENDIF}
@@ -1320,6 +1552,10 @@
 { DELPHICOMPILERX_UP from DELPHICOMPILERX mappings                             }
 {------------------------------------------------------------------------------}
 
+{$IFDEF DELPHICOMPILER37} {$DEFINE DELPHICOMPILER37_UP} {$ENDIF}
+{$IFDEF DELPHICOMPILER29} {$DEFINE DELPHICOMPILER29_UP} {$ENDIF}
+{$IFDEF DELPHICOMPILER28} {$DEFINE DELPHICOMPILER28_UP} {$ENDIF}
+{$IFDEF DELPHICOMPILER27} {$DEFINE DELPHICOMPILER27_UP} {$ENDIF}
 {$IFDEF DELPHICOMPILER26} {$DEFINE DELPHICOMPILER26_UP} {$ENDIF}
 {$IFDEF DELPHICOMPILER25} {$DEFINE DELPHICOMPILER25_UP} {$ENDIF}
 {$IFDEF DELPHICOMPILER24} {$DEFINE DELPHICOMPILER24_UP} {$ENDIF}
@@ -1350,6 +1586,10 @@
 { DELPHICOMPILERX_UP from DELPHICOMPILERX_UP mappings                          }
 {------------------------------------------------------------------------------}
 
+{$IFDEF DELPHICOMPILER37_UP} {$DEFINE DELPHICOMPILER29_UP} {$ENDIF}
+{$IFDEF DELPHICOMPILER29_UP} {$DEFINE DELPHICOMPILER28_UP} {$ENDIF}
+{$IFDEF DELPHICOMPILER28_UP} {$DEFINE DELPHICOMPILER27_UP} {$ENDIF}
+{$IFDEF DELPHICOMPILER27_UP} {$DEFINE DELPHICOMPILER26_UP} {$ENDIF}
 {$IFDEF DELPHICOMPILER26_UP} {$DEFINE DELPHICOMPILER25_UP} {$ENDIF}
 {$IFDEF DELPHICOMPILER25_UP} {$DEFINE DELPHICOMPILER24_UP} {$ENDIF}
 {$IFDEF DELPHICOMPILER24_UP} {$DEFINE DELPHICOMPILER23_UP} {$ENDIF}
@@ -1380,6 +1620,10 @@
 { COMPILERX_UP from COMPILERX mappings                                         }
 {------------------------------------------------------------------------------}
 
+{$IFDEF COMPILER37} {$DEFINE COMPILER37_UP} {$ENDIF}
+{$IFDEF COMPILER29} {$DEFINE COMPILER29_UP} {$ENDIF}
+{$IFDEF COMPILER28} {$DEFINE COMPILER28_UP} {$ENDIF}
+{$IFDEF COMPILER27} {$DEFINE COMPILER27_UP} {$ENDIF}
 {$IFDEF COMPILER26} {$DEFINE COMPILER26_UP} {$ENDIF}
 {$IFDEF COMPILER25} {$DEFINE COMPILER25_UP} {$ENDIF}
 {$IFDEF COMPILER24} {$DEFINE COMPILER24_UP} {$ENDIF}
@@ -1411,6 +1655,10 @@
 { COMPILERX_UP from COMPILERX_UP mappings                                      }
 {------------------------------------------------------------------------------}
 
+{$IFDEF COMPILER37_UP} {$DEFINE COMPILER29_UP} {$ENDIF}
+{$IFDEF COMPILER29_UP} {$DEFINE COMPILER28_UP} {$ENDIF}
+{$IFDEF COMPILER28_UP} {$DEFINE COMPILER27_UP} {$ENDIF}
+{$IFDEF COMPILER27_UP} {$DEFINE COMPILER26_UP} {$ENDIF}
 {$IFDEF COMPILER26_UP} {$DEFINE COMPILER25_UP} {$ENDIF}
 {$IFDEF COMPILER25_UP} {$DEFINE COMPILER24_UP} {$ENDIF}
 {$IFDEF COMPILER24_UP} {$DEFINE COMPILER23_UP} {$ENDIF}
@@ -1441,6 +1689,10 @@
 { RTLX_UP from RTLX_UP mappings                                                }
 {------------------------------------------------------------------------------}
 
+{$IFDEF RTL370_UP} {$DEFINE RTL360_UP} {$ENDIF}
+{$IFDEF RTL360_UP} {$DEFINE RTL350_UP} {$ENDIF}
+{$IFDEF RTL350_UP} {$DEFINE RTL340_UP} {$ENDIF}
+{$IFDEF RTL340_UP} {$DEFINE RTL330_UP} {$ENDIF}
 {$IFDEF RTL330_UP} {$DEFINE RTL320_UP} {$ENDIF}
 {$IFDEF RTL320_UP} {$DEFINE RTL310_UP} {$ENDIF}
 {$IFDEF RTL310_UP} {$DEFINE RTL300_UP} {$ENDIF}
@@ -1544,15 +1796,26 @@
   {$IFDEF  VER1_0}
      Please use FPC 2.0 or higher to compile this.
   {$ELSE}
+    { FPC_FULLVERSION is available from 2.2.4 on }
+
     {$DEFINE SUPPORTS_OUTPARAMS}
     {$DEFINE SUPPORTS_WIDECHAR}
     {$DEFINE SUPPORTS_WIDESTRING}
-    {$IFDEF HASINTF}
+    {$IF DEFINED(VER2_0) OR DEFINED(VER2_1)}
+      {$IFDEF HASINTF}
+        {$DEFINE SUPPORTS_INTERFACE}
+      {$ENDIF}
+      {$IFDEF HASVARIANT}
+        {$DEFINE SUPPORTS_VARIANT}
+      {$ENDIF}
+      {$IFDEF HASCURRENCY}
+        {$DEFINE SUPPORTS_CURRENCY}
+      {$ENDIF}
+    {$ELSE}
       {$DEFINE SUPPORTS_INTERFACE}
-    {$ENDIF}
-    {$IFDEF HASVARIANT}
       {$DEFINE SUPPORTS_VARIANT}
-    {$ENDIF}
+      {$DEFINE SUPPORTS_CURRENCY}
+    {$IFEND}
     {$IFDEF FPC_HAS_TYPE_SINGLE}
       {$DEFINE SUPPORTS_SINGLE}
     {$ENDIF}
@@ -1561,9 +1824,6 @@
     {$ENDIF}
     {$IFDEF FPC_HAS_TYPE_EXTENDED}
       {$DEFINE SUPPORTS_EXTENDED}
-    {$ENDIF}
-    {$IFDEF HASCURRENCY}
-      {$DEFINE SUPPORTS_CURRENCY}
     {$ENDIF}
     {$DEFINE SUPPORTS_THREADVAR}
     {$DEFINE SUPPORTS_CONSTPARAMS}
@@ -1575,15 +1835,26 @@
     {$DEFINE ACCEPT_DEPRECATED}  // 2.2 also gives warnings
     {$DEFINE ACCEPT_PLATFORM}    // 2.2 also gives warnings
     {$DEFINE ACCEPT_LIBRARY}
+    {$DEFINE SUPPORTS_DEPRECATED}
+    {$DEFINE SUPPORTS_PLATFORM}
+    {$DEFINE SUPPORTS_LIBRARY}
+    {$DEFINE SUPPORTS_DEPRECATED_WARNINGS}
+    {$DEFINE SUPPORTS_PLATFORM_WARNINGS}
     {$DEFINE SUPPORTS_EXTSYM}
     {$DEFINE SUPPORTS_NODEFINE}
+    {$DEFINE SUPPORTS_DISPINTERFACE}
+    {$DEFINE SUPPORTS_IMPLEMENTS}
+    {$DEFINE SUPPORTS_DISPID}
+    {$DEFINE SUPPORTS_INLINE}
+    {$DEFINE SUPPORTS_STATIC}
+    {$DEFINE SUPPORTS_COMPILETIME_MESSAGES}
 
     {$DEFINE SUPPORTS_CUSTOMVARIANTS}
     {$DEFINE SUPPORTS_VARARGS}
     {$DEFINE SUPPORTS_ENUMVALUE}
-    {$IFDEF LINUX}
+    {$IF DEFINED(LINUX) AND DEFINED(CPU386)}
       {$DEFINE HAS_UNIT_LIBC}
-    {$ENDIF LINUX}
+    {$IFEND}
     {$DEFINE HAS_UNIT_CONTNRS}
     {$DEFINE HAS_UNIT_TYPES}
     {$DEFINE HAS_UNIT_VARIANTS}
@@ -1593,15 +1864,68 @@
 
     {$DEFINE XPLATFORM_RTL}
 
-    {$IFDEF VER2_2}
-      {$DEFINE SUPPORTS_DISPINTERFACE}
-      {$DEFINE SUPPORTS_IMPLEMENTS}
-      {$DEFINE SUPPORTS_DISPID}
+    {$IF DEFINED(FPC_FULLVERSION)}
+      { 2.2.4 or newer }
+
+      {$DEFINE SUPPORTS_SETPEFLAGS}
+      {$DEFINE SUPPORTS_STRICT}
+
+      {$IF defined(FPC_FULLVERSION) and (FPC_FULLVERSION >= 20400)}
+        {$DEFINE SUPPORTS_UINT64}
+        {$DEFINE SUPPORTS_EXPERIMENTAL_WARNINGS}
+        {$DEFINE SUPPORTS_REGION}
+        {$DEFINE SUPPORTS_UNICODE_STRING}
+      {$IFEND}
+
+      {$IF defined(FPC_FULLVERSION) and (FPC_FULLVERSION >= 20402)}
+        {$DEFINE SUPPORTS_FOR_IN}
+      {$IFEND}
+
+      {$IF defined(FPC_FULLVERSION) and (FPC_FULLVERSION >= 20600)}
+        {$DEFINE SUPPORTS_LIBRARY_WARNINGS}
+        {$DEFINE SUPPORTS_DEPRECATED_DETAILS}
+        {$DEFINE SUPPORTS_NESTED_TYPES}
+        {$DEFINE SUPPORTS_NESTED_CONSTANTS}
+        {$DEFINE SUPPORTS_ENHANCED_RECORDS} // called Advanced Records in FPC
+        {$DEFINE SUPPORTS_CLASS_FIELDS}
+        {$DEFINE SUPPORTS_CLASS_HELPERS}
+        {$DEFINE SUPPORTS_CLASS_OPERATORS}
+        {$DEFINE SUPPORTS_CLASS_CTORDTORS}
+        {$DEFINE SUPPORTS_FINAL}
+        {$DEFINE SUPPORTS_CAST_INTERFACE_TO_OBJ}
+
+        {$DEFINE HAS_ENOTIMPLEMENTED}
+      {$IFEND}
+
+      {$IF defined(FPC_FULLVERSION) and (FPC_FULLVERSION >= 20602)}
+        {$DEFINE SUPPORTS_INT_ALIASES}
+
+        {$DEFINE HAS_EARGUMENTEXCEPTION}
+      {$IFEND}
+
+      {$IF defined(FPC_FULLVERSION) and (FPC_FULLVERSION >= 30000)}
+        {$DEFINE SUPPORTS_GENERICS}
+        {$DEFINE SUPPORTS_GENERIC_TYPES}
+
+        {$DEFINE HAS_UNIT_CHARACTER}
+      {$IFEND}
+
+      {$IF defined(FPC_FULLVERSION) and (FPC_FULLVERSION >= 30200)}
+        {$DEFINE SUPPORTS_GENERIC_METHODS}
+        {$DEFINE SUPPORTS_GENERIC_ROUTINES}
+        {$DEFINE SUPPORTS_WEAKPACKAGEUNIT}
+
+        {$DEFINE HAS_UNIT_RTTI}
+        {$DEFINE HAS_UNIT_SYSTEM_UITYPES}
+      {$IFEND}
     {$ELSE}
-      {$UNDEF SUPPORTS_DISPINTERFACE}
-      {$UNDEF SUPPORTS_IMPLEMENTS}
-    {$endif}
-    {$UNDEF SUPPORTS_UNSAFE_WARNINGS}
+      { older than 2.2.4 }
+
+      {$IFDEF VER2_2}
+        {$DEFINE SUPPORTS_SETPEFLAGS}
+        {$DEFINE SUPPORTS_STRICT}
+      {$ENDIF}
+    {$IFEND}
   {$ENDIF}
 {$ENDIF FPC}
 
@@ -1609,12 +1933,25 @@
   {$DEFINE SUPPORTS_UNICODE}
 {$ENDIF CLR}
 
+{$IFDEF BORLAND}
+  {$IFNDEF CLR}
+    // The ASSEMBLER symbol appeared with Delphi 7
+    {$IFNDEF COMPILER7_UP}
+      {$DEFINE CPUASM}
+    {$ELSE}
+      {$IFDEF ASSEMBLER}
+        {$DEFINE CPUASM}
+      {$ENDIF ASSEMBLER}
+    {$ENDIF ~COMPILER7_UP}
+  {$ENDIF ~CLR}
+{$ENDIF BORLAND}
+
 {$IFDEF COMPILER1_UP}
   {$DEFINE SUPPORTS_CONSTPARAMS}
   {$DEFINE SUPPORTS_SINGLE}
   {$DEFINE SUPPORTS_DOUBLE}
   {$DEFINE SUPPORTS_EXTENDED}
-  {$DEFINE SUPPORTS_PACKAGES} 
+  {$DEFINE SUPPORTS_PACKAGES}
 {$ENDIF COMPILER1_UP}
 
 {$IFDEF COMPILER2_UP}
@@ -1702,14 +2039,21 @@
 {$IFDEF COMPILER11_UP}
   {$IFDEF CLR}
     {$DEFINE SUPPORTS_GENERICS}
+    {$DEFINE SUPPORTS_GENERIC_TYPES}
+    {$DEFINE SUPPORTS_GENERIC_METHODS}
     {$DEFINE SUPPORTS_DEPRECATED_DETAILS}
   {$ENDIF CLR}
 {$ENDIF COMPILER11_UP}
 
 {$IFDEF COMPILER12_UP}
   {$DEFINE SUPPORTS_GENERICS}
+  {$DEFINE SUPPORTS_GENERIC_TYPES}
+  {$DEFINE SUPPORTS_GENERIC_METHODS}
   {$DEFINE SUPPORTS_DEPRECATED_DETAILS}
+  {$DEFINE SUPPORTS_TYPED_POINTERMATH}
+  {$DEFINE SUPPORTS_STRINGCHECKS}
   {$DEFINE SUPPORTS_INT_ALIASES}
+  {$DEFINE SUPPORTS_SCOPEDENUMS}
   {$IFNDEF CLR}
     {$DEFINE SUPPORTS_UNICODE}
     {$DEFINE SUPPORTS_UNICODE_STRING}
@@ -1718,13 +2062,18 @@
 
 {$IFDEF COMPILER14_UP}
   {$DEFINE SUPPORTS_CLASS_CTORDTORS}
+  {$DEFINE SUPPORTS_EXTENDED_RTTI}
   {$DEFINE HAS_UNIT_RTTI}
   {$DEFINE SUPPORTS_CAST_INTERFACE_TO_OBJ}
   {$DEFINE SUPPORTS_DELAYED_LOADING}
 {$ENDIF COMPILER14_UP}
 
 {$IFDEF COMPILER16_UP}
-  {$DEFINE USE_64BIT_TYPES}
+  {$DEFINE USE_64BIT_TYPES} // TODO -oOutchy : Document in Feature Directives
+  {$DEFINE SUPPORTS_EXCESSPRECISION}
+  {$IFDEF CPU64}
+    {$DEFINE EXTENDED_IS_DOUBLE_ALIAS}
+  {$ENDIF}
 {$ENDIF COMPILER16_UP}
 
 {$IFDEF COMPILER17_UP}
@@ -1733,6 +2082,12 @@
 
 {$IFDEF RTL130_UP}
   {$DEFINE HAS_UNIT_CONTNRS}
+  {$IFDEF COMPILER25}
+    {$IFDEF LINUX}
+      {$UNDEF HAS_UNIT_CONTNRS}
+    {$ENDIF LINUX}
+  {$ENDIF COMPILER25}
+  {$DEFINE HAS_PROPERTY_OLDCREATEORDER}
 {$ENDIF RTL130_UP}
 
 {$IFDEF RTL140_UP}
@@ -1768,7 +2123,7 @@
 
 {$IFDEF RTL210_UP}
   {$DEFINE HAS_EARGUMENTEXCEPTION}
-{$ENDIF RTL210_UP} 
+{$ENDIF RTL210_UP}
 
 {$IFDEF RTL220_UP}
   {$DEFINE HAS_UNIT_REGULAREXPRESSIONSAPI}
@@ -1779,6 +2134,9 @@
   {$DEFINE HAS_UNITSCOPE}
   {$DEFINE HAS_UNIT_SYSTEM_UITYPES}
   {$DEFINE HAS_UNIT_VCL_THEMES}
+  {$DEFINE HAS_UNIT_SYSTEM_ZIP}
+  {$DEFINE HAS_UNIT_SYSTEM_ZLIB}
+  {$DEFINE HAS_TSTRINGS_ENCODING}
 {$ENDIF RTL230_UP}
 
 {$IFDEF RTL240_UP}
@@ -1794,6 +2152,14 @@
 {$IFDEF RTL270_UP}
   {$DEFINE HAS_AUTOMATIC_DB_FIELDS}
 {$ENDIF RTL270_UP}
+
+{$IFDEF RTL320_UP}
+  {$UNDEF HAS_UNIT_LIBC}
+{$ENDIF RTL320_UP}
+
+{$IFDEF RTL350_UP}
+  {$UNDEF HAS_PROPERTY_OLDCREATEORDER}
+{$ENDIF}
 
 {------------------------------------------------------------------------------}
 { Cross-platform related defines                                               }
